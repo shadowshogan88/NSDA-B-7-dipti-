@@ -15,7 +15,7 @@
                 <p>Join us today — it's quick and easy!</p>
             </div>
             
-            <form action="{% url 'signup' %}" method="POST" class="login-form" id="signupForm" novalidate >
+            <form  method="POST" class="login-form" id="signupForm" >
                 {% csrf_token %}
                 <div class="form-group">
                     <div class="input-wrapper">
@@ -87,42 +87,6 @@
         </div>
     </div>
 
-    <script src="{% static 'myApp/script.js' %}"></script>
 
-    <script>
-    // Basic client-side validation for signup
-    document.getElementById('signupForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const password = document.getElementById('password').value;
-        const confirm = document.getElementById('confirmPassword').value;
-        const error = document.getElementById('confirmPasswordError');
-
-        if (password !== confirm) {
-            error.textContent = 'Passwords do not match';
-            error.classList.add('show');
-        } else {
-            error.textContent = '';
-            error.classList.remove('show');
-            document.getElementById('successMessage').classList.add('show');
-            setTimeout(() => {
-                window.location.href = "{% url 'login' %}";
-            }, 2000);
-        }
-    });
-
-    // Reuse password toggle function for both fields
-    const togglePassword = (inputId, toggleId) => {
-        const input = document.getElementById(inputId);
-        const toggle = document.getElementById(toggleId);
-        toggle.addEventListener('click', () => {
-            const type = input.type === 'password' ? 'text' : 'password';
-            input.type = type;
-            toggle.querySelector('.eye-icon').classList.toggle('show-password');
-        });
-    };
-
-    togglePassword('password', 'passwordToggle1');
-    togglePassword('confirmPassword', 'passwordToggle2');
-    </script>
 </body>
 </html>
